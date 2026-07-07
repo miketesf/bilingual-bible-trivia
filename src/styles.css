@@ -1,0 +1,209 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Kids' Bible Quiz — Amharic design system.
+ * Warm, playful, scripture-inspired palette.
+ * Fonts (Noto Sans Ethiopic, Fredoka) are loaded via <link> in __root.tsx.
+ */
+
+@theme inline {
+  --font-sans: "Noto Sans Ethiopic", "Fredoka", system-ui, sans-serif;
+  --font-display: "Fredoka", "Noto Sans Ethiopic", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-3xl: calc(var(--radius) + 20px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --shadow-playful: 0 8px 0 0 var(--shadow-color);
+  --shadow-playful-sm: 0 4px 0 0 var(--shadow-color);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Warm cream background, deep ink foreground */
+  --background: oklch(0.985 0.025 85);
+  --foreground: oklch(0.24 0.04 50);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.04 50);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.04 50);
+
+  /* Deep gold — scripture / sun */
+  --primary: oklch(0.72 0.17 65);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Sky blue — heaven */
+  --secondary: oklch(0.78 0.12 230);
+  --secondary-foreground: oklch(0.22 0.05 250);
+
+  /* Coral accent */
+  --accent: oklch(0.74 0.18 25);
+  --accent-foreground: oklch(0.99 0 0);
+
+  /* Greens / reds for answer feedback */
+  --success: oklch(0.7 0.17 145);
+  --success-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --muted: oklch(0.95 0.02 80);
+  --muted-foreground: oklch(0.48 0.03 60);
+
+  --border: oklch(0.88 0.03 70);
+  --input: oklch(0.92 0.02 70);
+  --ring: oklch(0.72 0.17 65);
+
+  --shadow-color: oklch(0.45 0.08 60 / 0.18);
+}
+
+.dark {
+  --background: oklch(0.16 0.04 275);
+  --foreground: oklch(0.97 0.02 80);
+  --card: oklch(0.22 0.05 275 / 0.85);
+  --card-foreground: oklch(0.97 0.02 80);
+  --popover: oklch(0.22 0.05 275);
+  --popover-foreground: oklch(0.97 0.02 80);
+  --primary: oklch(0.8 0.2 65);
+  --primary-foreground: oklch(0.18 0.05 50);
+  --secondary: oklch(0.72 0.2 220);
+  --secondary-foreground: oklch(0.15 0.05 250);
+  --accent: oklch(0.72 0.22 20);
+  --accent-foreground: oklch(0.99 0 0);
+  --success: oklch(0.75 0.2 145);
+  --success-foreground: oklch(0.15 0.05 145);
+  --destructive: oklch(0.65 0.24 20);
+  --destructive-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.3 0.05 275);
+  --muted-foreground: oklch(0.78 0.03 80);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.8 0.2 65);
+  --shadow-color: oklch(0 0 0 / 0.6);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(1200px 700px at 12% -10%, oklch(0.9 0.14 65 / 0.55), transparent 60%),
+      radial-gradient(1000px 600px at 95% 8%,  oklch(0.86 0.14 230 / 0.5), transparent 60%),
+      radial-gradient(900px 700px at 20% 110%, oklch(0.88 0.16 25 / 0.45), transparent 60%),
+      radial-gradient(700px 500px at 85% 95%, oklch(0.88 0.14 145 / 0.4), transparent 60%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    transition: background-color 0.4s ease;
+  }
+  html.dark {
+    background-image:
+      radial-gradient(1200px 700px at 8% -10%,  oklch(0.55 0.20 285 / 0.75), transparent 60%),
+      radial-gradient(1000px 700px at 100% 10%, oklch(0.55 0.22 25 / 0.6), transparent 60%),
+      radial-gradient(1000px 800px at 15% 105%, oklch(0.5 0.22 200 / 0.65), transparent 60%),
+      radial-gradient(900px 700px at 95% 95%,  oklch(0.5 0.2 320 / 0.6), transparent 60%);
+  }
+  body {
+    background-color: transparent;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Vibrant gradient helpers used across pages */
+@utility gradient-primary {
+  background-image: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+@utility gradient-secondary {
+  background-image: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+}
+@utility gradient-text {
+  background-image: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility btn-playful {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-2xl);
+  padding: 1rem 1.75rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+  box-shadow: var(--shadow-playful);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  user-select: none;
+}
+@utility btn-playful-press {
+  transform: translateY(4px);
+  box-shadow: var(--shadow-playful-sm);
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes flash-correct {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: oklch(0.7 0.17 145 / 0.35); }
+}
+@keyframes flash-wrong {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: oklch(0.62 0.22 25 / 0.35); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+
+.animate-pop-in { animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.animate-flash-correct { animation: flash-correct 0.7s ease-out; }
+.animate-flash-wrong { animation: flash-wrong 0.7s ease-out; }
+.animate-wiggle { animation: wiggle 0.5s ease-in-out; }
+.animate-float       { animation: float-y 7s ease-in-out infinite; }
+.animate-float-slow  { animation: float-y 10s ease-in-out infinite; }
+.animate-float-slower { animation: float-y 14s ease-in-out infinite; }
